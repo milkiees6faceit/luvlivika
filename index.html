@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OUR STORY — 2D Pixel RPG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="game-wrap">
+  <!-- Phaser создаст холст игры здесь -->
+
+  <!-- Главное меню -->
+  <div id="title-screen">
+    <div class="title-stars"></div>
+    <div class="title-inner">
+      <h1 class="game-logo">OUR<span>STORY</span></h1>
+      <p class="game-sub">— история двух людей —</p>
+      <div class="menu-buttons">
+        <button id="btn-continue" class="menu-btn hidden">Продолжить</button>
+        <button id="btn-newgame" class="menu-btn">Новая игра</button>
+        <button id="btn-chapters" class="menu-btn">Главы</button>
+      </div>
+      <p class="title-hint">WASD / стрелки — движение&nbsp;&nbsp;·&nbsp;&nbsp;E — действие&nbsp;&nbsp;·&nbsp;&nbsp;Enter — диалоги&nbsp;&nbsp;·&nbsp;&nbsp;Esc — пауза</p>
+      <p class="title-version"></p>
+    </div>
+    <div id="chapter-list" class="hidden"></div>
+  </div>
+
+  <!-- Диалоговое окно -->
+  <div id="dialogue" class="hidden">
+    <div id="dlg-box">
+      <div id="dlg-portrait" class="hidden"><img id="dlg-portrait-img" alt=""></div>
+      <div id="dlg-main">
+        <div id="dlg-name"></div>
+        <div id="dlg-text"></div>
+        <div id="dlg-choices" class="hidden"></div>
+        <div id="dlg-next" class="hidden">▼</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Заставка главы -->
+  <div id="chapter-banner" class="hidden">
+    <div class="cb-title"></div>
+    <div class="cb-name"></div>
+    <div class="cb-line"></div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="hud-objective"><span class="obj-label">Цель:</span> <span id="obj-text"></span></div>
+    <button id="btn-mute" title="Звук (M)">♪</button>
+  </div>
+  <div id="interact-hint" class="hidden"><span class="key">E</span><span id="hint-text">Говорить</span></div>
+
+  <!-- Пауза -->
+  <div id="pause-menu" class="hidden">
+    <div class="pause-box">
+      <h2>Пауза</h2>
+      <button id="btn-resume" class="menu-btn">Продолжить</button>
+      <button id="btn-save" class="menu-btn">Сохранить</button>
+      <button id="btn-quit" class="menu-btn">В главное меню</button>
+    </div>
+  </div>
+
+  <!-- Просмотр воспоминания (фото/карточка) -->
+  <div id="memory-viewer" class="hidden">
+    <div class="memory-card">
+      <div class="memory-frame">
+        <canvas id="memory-canvas" width="640" height="360"></canvas>
+        <div class="memory-glare"></div>
+      </div>
+      <div id="memory-title" class="memory-title"></div>
+      <div id="memory-date" class="memory-date"></div>
+      <div id="memory-desc" class="memory-desc"></div>
+      <button id="btn-memory-close" class="menu-btn">Закрыть</button>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+  <div id="vignette"></div>
+  <div id="scanlines"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/phaser@3.70.0/dist/phaser.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/dialogue.js"></script>
+<script src="js/player.js"></script>
+<script src="js/world.js"></script>
+<script src="js/maps.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

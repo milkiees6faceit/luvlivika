@@ -1,0 +1,126 @@
+:root{
+  --ink:#1b1430;
+  --panel:#241a3f;
+  --panel2:#2e2252;
+  --line:#6f5aa8;
+  --gold:#ffd97a;
+  --text:#f2ecff;
+  --dim:#a99cd6;
+  --accent:#ff8f6b;
+  --accent2:#7ee0c3;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#0c0918;overflow:hidden;font-family:'PT Sans',sans-serif;color:var(--text)}
+#game-wrap{position:fixed;inset:0}
+#game-wrap canvas{image-rendering:pixelated;image-rendering:crisp-edges}
+.hidden{display:none !important}
+
+/* ---------- Главное меню ---------- */
+#title-screen{position:absolute;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(120% 90% at 50% 10%, #2b1e52 0%, #171030 55%, #0c0918 100%)}
+.title-stars{position:absolute;inset:0;pointer-events:none;
+  background-image:
+    radial-gradient(2px 2px at 12% 22%, #fff8 50%, transparent 51%),
+    radial-gradient(2px 2px at 78% 14%, #fff6 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 32% 68%, #fff7 50%, transparent 51%),
+    radial-gradient(2px 2px at 60% 40%, #fff4 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 88% 62%, #fff6 50%, transparent 51%),
+    radial-gradient(2px 2px at 45% 12%, #fff5 50%, transparent 51%);
+  animation:twinkle 3.4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.55}50%{opacity:1}}
+.title-inner{position:relative;text-align:center;animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.game-logo{font-family:'Russo One',sans-serif;font-size:clamp(44px,9vw,92px);letter-spacing:.12em;color:var(--gold);
+  text-shadow:0 4px 0 #a05a2c,0 8px 0 #4a2c17,0 12px 24px #000c;line-height:1}
+.game-logo span{display:block;font-size:.62em;color:var(--accent2);text-shadow:0 4px 0 #1f6a58,0 8px 0 #123c33,0 12px 24px #000c}
+.game-sub{margin-top:14px;color:var(--dim);font-size:clamp(13px,2vw,17px);letter-spacing:.35em;text-transform:uppercase}
+.menu-buttons{margin-top:38px;display:flex;flex-direction:column;gap:14px;align-items:center}
+.menu-btn{font-family:'Russo One',sans-serif;font-size:16px;letter-spacing:.06em;color:var(--text);
+  background:linear-gradient(180deg,var(--panel2),var(--panel));
+  border:2px solid var(--line);padding:13px 34px;min-width:250px;cursor:pointer;
+  box-shadow:0 4px 0 #17102c, inset 0 1px 0 #ffffff22;transition:transform .08s,filter .12s}
+.menu-btn:hover{filter:brightness(1.25);transform:translateY(-2px)}
+.menu-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #17102c}
+.menu-btn:disabled{opacity:.45;cursor:default;transform:none;filter:none}
+.title-hint{margin-top:34px;color:var(--dim);font-size:13px}
+.title-version{margin-top:8px;color:#5f548c;font-size:12px}
+#chapter-list{position:absolute;inset:0;background:#0c0918ee;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:51}
+#chapter-list h2{font-family:'Russo One',sans-serif;color:var(--gold);margin-bottom:14px;letter-spacing:.1em}
+.chapter-item{display:flex;align-items:center;gap:16px;width:min(520px,86vw);text-align:left;
+  background:linear-gradient(180deg,var(--panel2),var(--panel));border:2px solid var(--line);padding:12px 18px;cursor:pointer}
+.chapter-item:hover{filter:brightness(1.2)}
+.chapter-item.locked{opacity:.55;cursor:default}
+.chapter-item .ch-num{font-family:'Russo One',sans-serif;color:var(--accent);font-size:20px;min-width:74px}
+.chapter-item .ch-name{font-size:16px}
+.chapter-item .ch-desc{color:var(--dim);font-size:13px}
+
+/* ---------- Диалоги ---------- */
+#dialogue{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);width:min(860px,94vw);z-index:40}
+#dlg-box{display:flex;gap:14px;background:linear-gradient(180deg,#2c2150f2,#1e163cf5);
+  border:3px solid var(--line);box-shadow:0 0 0 3px #120c26,0 14px 40px #000a;padding:16px 18px;
+  animation:dlgIn .18s ease-out}
+@keyframes dlgIn{from{transform:translateY(14px);opacity:0}to{transform:translateY(0);opacity:1}}
+#dlg-portrait{width:84px;height:84px;flex:0 0 84px;border:2px solid var(--line);background:#150f2c;align-self:flex-start;image-rendering:pixelated}
+#dlg-portrait img{width:100%;height:100%;image-rendering:pixelated}
+#dlg-main{flex:1;min-height:84px;position:relative}
+#dlg-name{font-family:'Russo One',sans-serif;color:var(--gold);font-size:15px;margin-bottom:6px;letter-spacing:.05em}
+#dlg-text{font-size:17px;line-height:1.45;min-height:52px}
+#dlg-next{position:absolute;right:2px;bottom:-4px;color:var(--accent2);animation:blink 0.8s steps(2) infinite;font-size:14px}
+@keyframes blink{50%{opacity:0}}
+#dlg-choices{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.dlg-choice{font-family:'PT Sans',sans-serif;font-size:15px;text-align:left;color:var(--text);
+  background:#342863;border:2px solid var(--line);padding:9px 14px;cursor:pointer;transition:filter .1s}
+.dlg-choice:hover{filter:brightness(1.35);border-color:var(--gold)}
+
+/* ---------- Заставка главы ---------- */
+#chapter-banner{position:absolute;inset:0;z-index:45;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:#0c0918c8;pointer-events:none}
+.cb-title{font-family:'Russo One',sans-serif;font-size:clamp(18px,3vw,26px);color:var(--dim);letter-spacing:.4em;text-transform:uppercase;
+  animation:cbIn .7s ease-out both}
+.cb-name{font-family:'Russo One',sans-serif;font-size:clamp(34px,7vw,64px);color:var(--gold);margin-top:10px;letter-spacing:.08em;
+  text-shadow:0 4px 0 #a05a2c66,0 10px 30px #000;animation:cbIn .7s .25s ease-out both}
+.cb-line{width:0;height:2px;background:var(--accent);margin-top:18px;animation:cbLine 1s .5s ease-out forwards}
+@keyframes cbIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cbLine{to{width:min(420px,60vw)}}
+
+/* ---------- HUD ---------- */
+#hud{position:absolute;top:12px;left:12px;right:12px;z-index:30;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+#hud-objective{background:#1e163cd9;border:2px solid var(--line);padding:8px 14px;font-size:14px;max-width:min(520px,72vw)}
+.obj-label{font-family:'Russo One',sans-serif;color:var(--accent2);font-size:12px;letter-spacing:.08em}
+#btn-mute{pointer-events:auto;font-size:18px;width:44px;height:44px;color:var(--text);cursor:pointer;
+  background:#1e163cd9;border:2px solid var(--line)}
+#btn-mute.muted{color:#6b5f97;text-decoration:line-through}
+#interact-hint{position:absolute;left:50%;bottom:26%;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:8px;
+  background:#1e163ce6;border:2px solid var(--line);padding:7px 14px;font-size:14px;animation:floaty 1.6s ease-in-out infinite}
+#interact-hint .key{font-family:'Russo One',sans-serif;background:var(--gold);color:var(--ink);padding:2px 9px;font-size:13px}
+
+/* ---------- Пауза ---------- */
+#pause-menu{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:#0c0918cc}
+.pause-box{display:flex;flex-direction:column;gap:12px;background:linear-gradient(180deg,var(--panel2),var(--panel));
+  border:3px solid var(--line);box-shadow:0 0 0 3px #120c26;padding:28px 32px;text-align:center}
+.pause-box h2{font-family:'Russo One',sans-serif;color:var(--gold);letter-spacing:.15em;margin-bottom:8px}
+
+/* ---------- Воспоминание ---------- */
+#memory-viewer{position:absolute;inset:0;z-index:55;display:flex;align-items:center;justify-content:center;background:#0c0918d9}
+.memory-card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:3px solid var(--line);box-shadow:0 0 0 3px #120c26,0 20px 60px #000c;
+  padding:22px 24px;text-align:center;max-width:min(720px,94vw);animation:dlgIn .25s ease-out}
+.memory-frame{position:relative;border:6px solid #efe6d0;outline:2px solid #8a7a55;background:#000;box-shadow:inset 0 0 30px #0008}
+.memory-frame canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.memory-glare{position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,#ffffff14 48%,transparent 56%);pointer-events:none}
+.memory-title{font-family:'Russo One',sans-serif;color:var(--gold);font-size:22px;margin-top:16px}
+.memory-date{color:var(--accent2);font-size:14px;margin-top:4px;letter-spacing:.1em}
+.memory-desc{color:var(--dim);font-size:15px;margin:10px 0 16px;line-height:1.5}
+
+/* ---------- Прочее ---------- */
+#toast{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);z-index:70;background:#1e163cf0;border:2px solid var(--gold);
+  color:var(--text);padding:10px 20px;font-size:15px;animation:dlgIn .2s ease-out}
+#vignette{position:absolute;inset:0;pointer-events:none;z-index:20;
+  background:radial-gradient(90% 80% at 50% 45%, transparent 55%, #0a071880 100%)}
+#scanlines{position:absolute;inset:0;pointer-events:none;z-index:21;opacity:.10;
+  background:repeating-linear-gradient(0deg,transparent 0 2px,#000 2px 3px)}
+
+@media (max-width:640px){
+  #dlg-text{font-size:15px}
+  #dlg-portrait{width:64px;height:64px;flex-basis:64px}
+  .menu-btn{min-width:210px;font-size:14px}
+}

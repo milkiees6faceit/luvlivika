@@ -1,0 +1,2 @@
+Сюда кладите реальные фотографии мест (jpg/png).
+Подключение: поле photo в js/config.js → STORY.memories
